@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zombie Survivors</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080303">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0f1318}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318}}
@@ -1007,5 +1012,6 @@ let last=performance.now();
 function loop0(n){const dd=n-last;FT=FT*.97+dd*.03;if(FT>40&&n>4000)LOW=1;const d=Math.min(.05,dd/1000);last=n;if(mode=='play'&&!S.dead&&!S.ch)update(d);if(mode=='road'&&RS)roadUpdate(d);if(mode=='cin'&&CS)cinUpdate(d);if(mode=='clue'&&CL)clueUpdate(d);if(mode=='car'){S.car+=d;if(S.car>4.2&&S.cok){S.cok=0;if(S.rd){S.rd=0;mode='road'}else{mode='play';beginWave()}}}draw();try{music();ambient()}catch(e){}}
 reset();requestAnimationFrame(loop);
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
